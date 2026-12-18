@@ -29,8 +29,8 @@ export function StatsBar({ total, done, elapsedMs, streaming, openBreakers }: Pr
         </span>
       )}
       {openBreakers > 0 && (
-        <span className="stat warn" title="Backends dropped for this session (challenge detected — never bypassed)">
-          ⚠ {openBreakers} backend{openBreakers > 1 ? "s" : ""} dropped
+        <span className="stat warn" title="No response or challenge detected. The source is paused for this session. It is never bypassed.">
+          {openBreakers} source{openBreakers > 1 ? "s" : ""} paused this session
         </span>
       )}
       <span className="stat policy" title="No API keys · no logins · no CAPTCHA bypass">

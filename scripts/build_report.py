@@ -195,6 +195,7 @@ def summary():
                 ["Streaming results (SSE)", tag("VERIFIED"), "Status, result, done and closing frames observed."],
                 ["Real browser screenshots", tag("VERIFIED"), "Captured from the running app (Section 3)."],
                 ["Display in IST", tag("VERIFIED"), "Result times show IST after the fix in this release."],
+                ["Card icons and status wording", tag("VERIFIED"), "Plain text labels replace glyphs that rendered as boxes."],
                 ["Live retrieval from X, Reddit, Threads and news", tag("NOT VERIFIED"), "The build environment has no internet access."],
                 ["Benchmark against other tools", tag("NOT VERIFIED"), "Needs live access to every tool on the same queries."],
                 ["Legal review", tag("NOT VERIFIED"), "Needs counsel. Section 7 lists the questions."],
@@ -402,10 +403,10 @@ def limits():
         *bullets([
             "Live results have not been measured. Expect uneven results across sources.",
             "X full text depends on public tiers that can change or stop without notice.",
-            "Result cards show a rendering gap: some icons (retweet and reply) can appear as "
-            "empty boxes on systems without a suitable font. The numbers still display.",
-            "When no internet is available, the status line says that backends were dropped. "
-            "That wording should be made clearer, so that it is not mistaken for a challenge.",
+            "Engagement labels are plain words (likes, reposts, replies, views), so they display "
+            "on any system font.",
+            "With no internet, the status line reads 'paused this session' and explains that no "
+            "response or challenge was detected.",
             "The app runs as one local process and has not been load tested.",
             "The interface uses a green accent colour. A gold and black theme is not applied to the app itself.",
         ]),
@@ -415,7 +416,7 @@ def limits():
             ["1", "Run the live probes on a machine with internet access and record the results", "Engineering"],
             ["2", "Run the benchmark plan on the same queries as other tools, with dates", "Engineering"],
             ["3", "Legal review of the points in Section 7", "Counsel"],
-            ["4", "Clearer wording for dropped sources, and a font fix for the icons", "Engineering"],
+            ["4", "Live check of the paused-source wording on a machine with internet access", "Engineering"],
             ["5", "Load and soak test of the streaming endpoint", "Engineering"],
             ["6", "Testing on other browsers and on phones", "Engineering"],
             ["7", "User testing with consenting researchers and a written summary", "Product"],

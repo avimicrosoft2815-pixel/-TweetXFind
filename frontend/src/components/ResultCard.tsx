@@ -26,7 +26,7 @@ function fmtTime(iso: string | null): string {
 }
 
 const CHANNEL_ICONS: Record<string, string> = {
-  x: "𝕏",
+  x: "X",
   reddit: "reddit",
   threads: "threads",
   ddg_news: "news",
@@ -66,10 +66,10 @@ export function ResultCard({ r }: { r: SearchResult }) {
 
       {r.engagement && (
         <div className="engagement">
-          <span title="Likes">♥ {fmtNumber(r.engagement.likes)}</span>
-          <span title="Retweets">⇄ {fmtNumber(r.engagement.retweets)}</span>
-          <span title="Replies">💬 {fmtNumber(r.engagement.replies)}</span>
-          <span title="Views">👁 {fmtNumber(r.engagement.views)}</span>
+          <span title="Likes">likes {fmtNumber(r.engagement.likes)}</span>
+          <span title="Reposts">reposts {fmtNumber(r.engagement.retweets)}</span>
+          <span title="Replies">replies {fmtNumber(r.engagement.replies)}</span>
+          <span title="Views">views {fmtNumber(r.engagement.views)}</span>
         </div>
       )}
 
