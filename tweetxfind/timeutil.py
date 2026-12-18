@@ -136,3 +136,25 @@ def is_within_ist_window(
     now = to_ist(now)
     pub = to_ist(published)
     return now - timedelta(hours=hours) <= pub <= now + timedelta(minutes=5)
+
+
+#: Exclusive age segments (hours), newest first. Used for the done payload.
+AGE_BUCKETS: tuple[tuple[str, int, int | None], ...] = (
+    ("0-24h", 0, 24),
+    ("24-48h", 24, 48),
+    ("48-72h", 48, 72),
+    ("3-7d", 72, 24 * 7),
+    ("older", 24 * 7, None),
+)
+
+
+def age_bucket(published: datetime | None, *, now: datetime | None = None) -> str:
+    """Return the age-segment label for *published* (IST-aware); 'undated' if unknown."""
+    if published is None:
+        return "undated"
+    now = to_ist(now or datetime.now(IST))
+    age_h = (now - to_ist(published)).total_seconds() / 3600.0
+    for label, lo, hi in AGE_BUCKETS:
+        if age_h >= lo and (hi is None or age_h < hi):
+            return label
+    return "future"  # published after 'now' (clock skew); kept visible, never hidden

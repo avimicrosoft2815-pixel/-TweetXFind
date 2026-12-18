@@ -6,15 +6,10 @@ import { ChannelToggles } from "./components/ChannelToggles";
 import { ResultCard } from "./components/ResultCard";
 import { StatsBar } from "./components/StatsBar";
 import { HealthPanel } from "./components/HealthPanel";
-import type {
-  ChannelInfo,
-  ChannelStatusEvent,
-  DoneEvent,
-  SearchResult,
-  TimeWindow,
-} from "./types";
+import type { ChannelInfo, ChannelStatusEvent, DoneEvent, SearchResult, TimeWindow } from "./types";
 
 const DEPTH = 100; // UI slider ceiling per spec (server cap 150)
+const WATCH_INTERVAL_MS = 120_000; // re-check every 2 minutes while watching
 
 export default function App() {
   const [channels, setChannels] = useState<ChannelInfo[]>([]);
@@ -28,12 +23,17 @@ export default function App() {
   const [streaming, setStreaming] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const [query, setQuery] = useState("");
+  const [watching, setWatching] = useState(false);
+  const [lastCheck, setLastCheck] = useState<string | null>(null);
+  const [newInLastCheck, setNewInLastCheck] = useState(0);
 
   const abortRef = useRef<(() => void) | null>(null);
   const timerRef = useRef<number | null>(null);
-  const listRef = useRef<HTMLDivElement>(null);
+  const seenRef = useRef<Set<string>>(new Set());
+  const streamingRef = useRef(false);
+  const queryRef = useRef("");
+  const startRef = useRef<(q: string, append: boolean) => void>(() => {});
 
-  // Load channel registry once
   useEffect(() => {
     fetch("/api/channels")
       .then((r) => r.json())
@@ -43,6 +43,10 @@ export default function App() {
       })
       .catch(() => setError("cannot reach backend"));
   }, []);
+
+  useEffect(() => {
+    streamingRef.current = streaming;
+  }, [streaming]);
 
   const stopStream = useCallback(() => {
     abortRef.current?.();
@@ -54,17 +58,24 @@ export default function App() {
     setStreaming(false);
   }, []);
 
+  // append=false: fresh search, clears the list. append=true: re-check, keeps the list
+  // and adds only results whose canonical URL has not been seen before.
   const startSearch = useCallback(
-    (q: string) => {
+    (q: string, append: boolean) => {
       stopStream();
+      queryRef.current = q;
       setQuery(q);
-      setResults([]);
+      setError(null);
+      setStreaming(true);
+      setDone(null);
       setStatuses({});
       setCounts({});
-      setDone(null);
-      setError(null);
       setElapsed(0);
-      setStreaming(true);
+      if (!append) {
+        setResults([]);
+        seenRef.current = new Set();
+      }
+      setNewInLastCheck(0);
 
       const t0 = performance.now();
       timerRef.current = window.setInterval(() => setElapsed(performance.now() - t0), 100);
@@ -76,13 +87,13 @@ export default function App() {
         channels: Array.from(enabled),
       };
 
-      const seen = new Set<string>();
       abortRef.current = openSearchStream(params, {
         onResult: (r) => {
           const key = r.canonical_url || r.url;
-          if (seen.has(key)) return; // client-side dedup safety
-          seen.add(key);
+          if (seenRef.current.has(key)) return;
+          seenRef.current.add(key);
           setResults((prev) => [...prev, r]);
+          if (append) setNewInLastCheck((n) => n + 1);
         },
         onStatus: (s: ChannelStatusEvent) => {
           setStatuses((prev) => ({ ...prev, [s.channel]: s.state }));
@@ -92,12 +103,13 @@ export default function App() {
         },
         onDone: (d) => {
           setDone(d);
+          setElapsed(d.elapsed_ms);
+          setStreaming(false);
+          setLastCheck(new Date().toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata" }) + " IST");
           if (timerRef.current) {
             window.clearInterval(timerRef.current);
             timerRef.current = null;
           }
-          setElapsed(d.elapsed_ms);
-          setStreaming(false);
         },
         onError: (msg) => {
           setError(msg);
@@ -114,6 +126,22 @@ export default function App() {
     },
     [window_, enabled, stopStream],
   );
+
+  // Keep refs pointing at the latest callback so the watch timer never uses a stale closure.
+  useEffect(() => {
+    startRef.current = startSearch;
+  }, [startSearch]);
+
+  // Re-check timer (only while watching and a query exists).
+  useEffect(() => {
+    if (!watching) return;
+    const id = window.setInterval(() => {
+      if (!streamingRef.current && queryRef.current) {
+        startRef.current(queryRef.current, true);
+      }
+    }, WATCH_INTERVAL_MS);
+    return () => window.clearInterval(id);
+  }, [watching]);
 
   useEffect(() => () => stopStream(), [stopStream]);
 
@@ -145,7 +173,11 @@ export default function App() {
       </header>
 
       <section className="controls">
-        <SearchBar onSearch={startSearch} loading={streaming} onStop={stopStream} />
+        <SearchBar
+          onSearch={(q) => startSearch(q, false)}
+          loading={streaming}
+          onStop={stopStream}
+        />
         <WindowSelector value={window_} onChange={setWindow} disabled={streaming} />
         <ChannelToggles
           channels={channels}
@@ -155,6 +187,21 @@ export default function App() {
           states={statuses}
           disabled={streaming}
         />
+        <div className="watch-row">
+          <button
+            type="button"
+            className={`watch-toggle ${watching ? "on" : ""}`}
+            onClick={() => setWatching((w) => !w)}
+            disabled={!query}
+            title="Re-check the same keyword every 2 minutes and add only new results"
+          >
+            {watching ? "watching every 2 min" : "watch for new results"}
+          </button>
+          <span className="watch-status">
+            {lastCheck ? `last check ${lastCheck}` : "run a search first"}
+            {lastCheck && watching ? ` · ${newInLastCheck} new in last check` : ""}
+          </span>
+        </div>
       </section>
 
       <StatsBar
@@ -163,6 +210,7 @@ export default function App() {
         elapsedMs={elapsed}
         streaming={streaming}
         openBreakers={openBreakers}
+        buckets={done?.buckets ?? {}}
       />
 
       {error && (
@@ -172,15 +220,15 @@ export default function App() {
         </div>
       )}
 
-      <main className="results" ref={listRef}>
+      <main className="results">
         {results.length === 0 && !streaming && !error && (
           <div className="empty">
             <p className="empty-title">
               {query ? "no results in this window" : "type a keyword to search the open web"}
             </p>
             <p className="empty-sub">
-              keyword-to-search discovery across 7 zero-key channels · keyword-to-context
-              hydration for X posts · strict IST windows · arrival-order streaming
+              keyword search across 7 zero key sources · strict IST windows · results stream in
+              as they arrive
             </p>
           </div>
         )}

@@ -2,7 +2,7 @@
 
 export type Severity = "SEVERE" | "CRITICAL" | "WARNING" | "INFO";
 export type Relevance = "high" | "possible" | "low";
-export type TimeWindow = "24h" | "7d" | "10d" | "30d" | "any";
+export type TimeWindow = "24h" | "48h" | "72h" | "7d" | "10d" | "30d" | "any";
 
 export interface Engagement {
   likes: number | null;
@@ -52,6 +52,7 @@ export interface DoneEvent {
   breakers: Record<string, string>;
   dropped_out_of_window: number;
   hydrated: number;
+  buckets: Record<string, number>;
 }
 
 export interface ChannelInfo {

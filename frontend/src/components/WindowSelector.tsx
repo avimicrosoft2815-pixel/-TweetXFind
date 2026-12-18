@@ -2,6 +2,8 @@ import type { TimeWindow } from "../types";
 
 const WINDOWS: { id: TimeWindow; label: string }[] = [
   { id: "24h", label: "Past 24 Hours" },
+  { id: "48h", label: "Past 48 Hours" },
+  { id: "72h", label: "Past 72 Hours" },
   { id: "7d", label: "7 Days" },
   { id: "10d", label: "10 Days" },
   { id: "30d", label: "30 Days" },
