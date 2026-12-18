@@ -25,3 +25,6 @@ data/*.json
 .vscode/
 .idea/
 .DS_Store
+
+# Packaged deliverables (built locally, not versioned)
+release/
