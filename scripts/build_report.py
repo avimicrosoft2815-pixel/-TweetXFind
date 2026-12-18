@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Build the TweetXFind product report (black and gold glass theme).
+"""Build the TweetXFind product report v3 (black and gold glass theme).
 
-Output: docs/report/TweetXFind-Report-v2.pdf
+Output: docs/report/TweetXFind-Report-v3.pdf
 Requires: reportlab (pip install reportlab)
 Images: docs/report/screenshots/*.png (captured from the running app)
 """
@@ -19,7 +19,7 @@ from reportlab.platypus import (
 )
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "docs" / "report" / "TweetXFind-Report-v2.pdf"
+OUT = ROOT / "docs" / "report" / "TweetXFind-Report-v3.pdf"
 SHOTS = ROOT / "docs" / "report" / "screenshots"
 
 BLACK = colors.HexColor("#050505")
@@ -62,7 +62,7 @@ def on_page(c, doc):
     c.line(MARGIN, 14 * mm, PAGE_W - MARGIN, 14 * mm)
     c.setFillColor(MUTED)
     c.setFont("Helvetica", 7.5)
-    c.drawString(MARGIN, 9 * mm, "TweetXFind  |  Product Report  |  v1.0.0")
+    c.drawString(MARGIN, 9 * mm, "TweetXFind  |  Product Report v3")
     c.drawRightString(PAGE_W - MARGIN, 9 * mm, f"page {doc.page}")
     c.restoreState()
 
@@ -125,7 +125,7 @@ def grid(rows, col_widths):
     return t
 
 
-def shot(name, caption, max_h=110 * mm):
+def shot(name, caption, max_h=82 * mm):
     img = Image(str(SHOTS / name))
     ratio = img.imageHeight / img.imageWidth
     w = min(W * 0.62, max_h / ratio)
@@ -135,159 +135,376 @@ def shot(name, caption, max_h=110 * mm):
 
 def cover():
     return [
-        Spacer(1, 34 * mm),
+        Spacer(1, 30 * mm),
         P("TweetXFind", "title"),
-        P("Keyword search across the open web. No account, no API key.", "subtitle"),
-        P("Product report: what it does, how to use it, how to run it.", "subtitle"),
+        P("Keyword search across public sources with age buckets, watch mode, and a full methodology record.", "subtitle"),
+        P("Product report v3: before and after, research, decisions, verification, limits, roadmap.", "subtitle"),
         Spacer(1, 10 * mm),
         glass([
-            P("<b>Companion video</b>", "h2"),
-            P("TweetXFind-Demo-4K.mp4 is a 4K walkthrough of the full interface, with subtitles. "
-              "The subtitle file TweetXFind-Demo-4K.srt contains the same text.", "body"),
-            P("<b>Scope of this report:</b> the local build, its tests, its interface, and the "
-              "policy design. Live results from the sources depend on internet access and on "
-              "each source at the time of use.", "small"),
+            P("<b>What this report covers</b>", "h2"),
+            P("The state of the product before the current change set, the research that shaped it, "
+              "every decision and the reason for it, the exact code and documentation that changed, "
+              "the checks that were run, the limits that remain, and the depth of the next step. "
+              "Every change is traced to a commit and a file in the appendix.", "body"),
+            P("<b>Scope line</b>", "h2"),
+            P("TweetXFind uses only public, zero key sources. It does not provide complete keyword "
+              "coverage of any platform, and it does not return results in real time. The limits are "
+              "stated in section 9.", "body"),
         ]),
         PageBreak(),
     ]
 
 
-def overview():
+def summary():
     return [
-        P("1. What TweetXFind does", "h1"),
-        P("TweetXFind is a local search application. You type a keyword and it looks for matching "
-          "posts and articles across seven public sources. Results stream into the page as they "
-          "come in. You can limit the search to a time window measured in India Standard Time "
-          "(IST). Each result is labelled by severity and relevance."),
+        P("Executive summary", "h1"),
+        P("TweetXFind is a local keyword search tool. It asks several public sources for posts and "
+          "articles that match a keyword, streams the matches to the page, and labels each match with "
+          "its publication time in India Standard Time. This report describes the release that adds "
+          "three things to the earlier build: a wider set of time windows, age buckets that show how "
+          "old the matches are, and a watch mode that rechecks a keyword and adds only new matches."),
+        P("A request for complete, real time coverage of every post on a keyword was reviewed in detail. "
+          "The research found that complete coverage requires the paid official platform API, which "
+          "the project does not use under the zero key constraint. The methodology in this release "
+          "therefore stays inside zero key public sources and says so on screen and in the record."),
+        glass([
+            P("<b>At a glance</b>", "h2"),
+            grid([
+                ["Area", "Before (main at db4b114)", "After (main at 6410a27)"],
+                ["Time windows", "24h, 7d, 10d, 30d, any", "24h, 48h, 72h, 7d, 10d, 30d, any"],
+                ["Age information", "Result time only", "Seven age buckets with counts in every search"],
+                ["Rechecking", "Manual, one search at a time", "Watch mode every 2 minutes, adds only new results"],
+                ["Methodology record", "Not in the repository", "docs/methodology/ZERO-KEY-COVERAGE.md"],
+                ["Automated tests", "155 passing", "170 passing"],
+                ["Frontend checks", "Build passing", "Type check and build passing"],
+            ], [W * 0.22, W * 0.36, W * 0.36]),
+        ]),
+        PageBreak(),
+    ]
+
+
+def starting_point():
+    return [
+        P("1. Starting point: the product before this change", "h1"),
+        P("Before this change set, TweetXFind version 1.0.0 was on main. It offered a search bar, a "
+          "window selector with five choices, a channel panel that showed the state of each source, a "
+          "health panel, and result cards with publication times in India Standard Time. Results streamed "
+          "over server sent events. A cache held results for 20 minutes. Searches were logged locally."),
+        P("The limits of that starting point were clear:"),
         *bullets([
-            "<b>One search bar</b> for every source.",
-            "<b>Seven sources:</b> X and Twitter posts, Reddit, Threads, DuckDuckGo News, BBC, "
-            "Reuters and Al Jazeera. Each source can be turned on or off.",
-            "<b>Time windows in IST:</b> Past 24 Hours, 7 Days, 10 Days, 30 Days, or Any Time.",
-            "<b>Severity:</b> SEVERE, CRITICAL, WARNING or INFO. A bare word such as \"war\" does "
-            "not trigger a high label on its own.",
-            "<b>Relevance:</b> high, possible or low, from a keyword scoring method (BM25).",
-            "<b>Full text for X posts</b> where a public source supplies it, with author and "
-            "engagement counts.",
-            "<b>Click through:</b> results open on the original site in a new tab. The app does not "
-            "republish content.",
-            "<b>Health panel:</b> server status, source states and policy checks in one place.",
+            "The shortest window was 24 hours and there was no 48 hour or 72 hour option, so a user could "
+            "not separate the most recent days.",
+            "The completion event carried totals but no breakdown by age, so the interface could not show "
+            "how old the matches were.",
+            "A keyword had to be searched again by hand to see anything new.",
+            "The decisions behind the design were held in conversation and in a briefing, not in a document "
+            "that a reviewer could read in the repository.",
+        ]),
+        P("Those four gaps define the scope of this change set. Nothing in the change set alters the "
+          "policy that the product uses no keys, no logins, no CAPTCHA bypass, and no VPN, Tor, or Docker."),
+        PageBreak(),
+    ]
+
+
+def requirements():
+    return [
+        P("2. The request, broken into requirements", "h1"),
+        P("The request that started this work asked for every public post containing a chosen name in a "
+          "chosen region over one week, split into age segments, with live results that include posts with "
+          "zero views and zero followers. Each part was checked against what a zero key tool can do."),
+        grid([
+            ["Requirement as asked", "Can a zero key tool meet it?", "What this release does"],
+            ["Every post containing the keyword", "No. Zero key sources are partial indexes of public pages, "
+             "and complete coverage is available only from the paid official API.",
+             "States the limit on screen and in the methodology. Does not claim completeness."],
+            ["Live results, every second", "No. Sources index with delay and rate limits.",
+             "Watch mode rechecks every 2 minutes and adds only new results."],
+            ["Age segments: 24, 48, 72 hours, up to 7 days", "Yes, when the source exposes publication times.",
+             "Windows of 24, 48, 72 hours and 7 days, plus age buckets in every search."],
+            ["Zero view and zero follower posts", "Only when a public source exposes them.",
+             "Engagement is shown only when a source provides it. No number is invented."],
+            ["Regional selection", "Partial. Depends on the source and on language and place tags.",
+             "Not added in this release. Listed as a next step in section 10."],
+            ["Recheck adds only new results", "Yes, using a stable identifier per result.",
+             "Results are keyed by canonical link and never repeated in a session."],
+        ], [W * 0.27, W * 0.37, W * 0.36]),
+        PageBreak(),
+    ]
+
+
+def research():
+    return [
+        P("3. Research performed", "h1"),
+        P("The research combined three kinds of evidence: public documentation about the official API, "
+          "a survey of tools that search public posts without a key, and a direct test of what the build "
+          "environment can reach. Each item below states its source type. Secondary summaries are "
+          "marked as summaries and were not treated as primary text."),
+        grid([
+            ["Topic", "Source type", "What it indicated", "How it shaped the design"],
+            ["Official search endpoints", "Secondary summaries of the official search documentation",
+             "Recent search covers the last 7 days. Full archive search needs a paid or enterprise account. "
+             "Results per request and query length are capped.",
+             "Full archive search is not used. The 7 day window is the widest the official standard "
+             "recent endpoint provides."],
+            ["Pricing", "Secondary summaries, dated late 2026",
+             "Pay per use reads were reported at about $0.005 per post, with a cap of 3 million reads per "
+             "month before enterprise terms apply.",
+             "Cost is treated as a decision for the user, with a cost model in section 10."],
+            ["Terms of service", "Secondary summary of the terms",
+             "Searching or scraping outside published interfaces is prohibited without written consent.",
+             "Scraping is excluded from the design."],
+            ["Crawler rules", "Published robots file, read through a secondary record",
+             "General crawlers are disallowed.", "No crawling of the platform is performed."],
+            ["Public search tools", "Pages of five public tools that search posts without a key",
+             "Each tool reads a sample of indexed public posts and says so on its own page.",
+             "Confirms that a zero key route gives partial results."],
+            ["Search engine routes", "Briefing from the earlier build",
+             "A site query for the platform worked on the first page of one engine only. Other engines "
+             "returned empty or blocked responses.",
+             "The existing engine set was kept. No new scraping route was added."],
+            ["Reachability from build environment", "Direct connection test in this release",
+             "Only the package registries and the code host answered. Search engines, news sites, and the "
+             "platform did not.",
+             "Live source results were not measured in this build. They must be measured on a machine "
+             "with open access."],
+        ], [W * 0.17, W * 0.22, W * 0.31, W * 0.30]),
+        PageBreak(),
+    ]
+
+
+def decisions():
+    return [
+        P("4. Decisions and the reasons for them", "h1"),
+        P("Each decision below was taken with the user or follows directly from a stated constraint. The "
+          "record of the reasoning is the same as the methodology document in the repository."),
+        *bullets([
+            "<b>Stay zero key.</b> The user declined the paid official API. This keeps the product free to "
+            "run and keeps any operator from holding a platform credential.",
+            "<b>No scraping of the platform.</b> The terms and the crawler rules rule it out. The design "
+            "reads only public pages that the existing engines already index.",
+            "<b>Windows of 24, 48, 72 hours, and 7 days</b> sit beside the existing 10 day, 30 day, and any "
+            "time choices. The short windows answer the question of recency without any new source.",
+            "<b>Age buckets computed in India Standard Time.</b> Buckets are under 24 hours, 24 to 48 "
+            "hours, 48 to 72 hours, 3 to 7 days, older, undated, and future. Undated results are never "
+            "placed in a dated bucket. Future dates are kept separate so a clock error is visible.",
+            "<b>Counts in the completion event,</b> not in each card. The page shows totals in the status "
+            "bar, and the cards keep their own times.",
+            "<b>Watch mode in the browser,</b> every 2 minutes. It reruns the same keyword and adds only "
+            "results whose canonical link has not been seen. It does not run on a server, so no background "
+            "traffic continues after the page is closed.",
+            "<b>A written methodology record in the repository.</b> The decisions and limits are in a file "
+            "that a reviewer can read, change, and cite.",
         ]),
         PageBreak(),
     ]
 
 
-def how_to_use():
+def changes():
     return [
-        P("2. How a person uses it", "h1"),
+        P("5. What changed, file by file", "h1"),
+        P("The change set is commit fca00e4 on the working branch, merged to main as commit 6410a27 "
+          "through pull request 4. The table lists the changed files and their size in lines."),
         grid([
-            ["Step", "What to do", "What you see"],
-            ["1", "Open http://localhost:8000 in a browser", "The search bar, time windows, source toggles and the health badge"],
-            ["2", "Choose a time window, for example 7 Days", "The window turns green. The IST badge confirms the time zone"],
-            ["3", "Turn sources on or off", "Each source shows its state and a count when it returns items"],
-            ["4", "Type a keyword and press search", "Sources report in as they respond. Stop cancels the search"],
-            ["5", "Read the result cards", "Source, severity, relevance, the hydrated tag for X posts, engagement, and IST time"],
-            ["6", "Click open source", "The original post or article opens in a new tab"],
-            ["7", "Check the health panel", "Server version, uptime, policy checks and source states"],
-        ], [W * 0.1, W * 0.42, W * 0.48 - 12]),
-        Spacer(1, 8),
+            ["File", "Lines changed", "What changed"],
+            ["tweetxfind/config.py", "+2", "Adds the 48 hour and 72 hour window values to the registry."],
+            ["tweetxfind/models.py", "3 added, 1 removed", "The search request accepts 48h and 72h. The completion event "
+             "gains a buckets field."],
+            ["tweetxfind/timeutil.py", "+22", "Adds the bucket table and the function that assigns each "
+             "result to a bucket, with boundary handling for undated and future values."],
+            ["tweetxfind/stream.py", "+10", "The completion payload fills the bucket counts for each search."],
+            ["tests/test_buckets.py", "+56", "Six tests for boundaries, undated and future values, window "
+             "registration, request acceptance, and 48 hour membership."],
+            ["frontend/src/App.tsx", "94 added, 26 removed", "Adds the watch control, the recheck timer, and deduplication "
+             "by canonical link. Keeps the list when a recheck runs."],
+            ["frontend/src/components/StatsBar.tsx", "+10", "Shows one chip per non-empty age bucket."],
+            ["frontend/src/components/WindowSelector.tsx", "+2", "Adds the 48 hour and 72 hour choices."],
+            ["frontend/src/types.ts", "3 added, 1 removed", "Types for the new window values and the bucket map."],
+            ["frontend/src/styles.css", "+45", "Styles for the watch control and the bucket chips."],
+            ["docs/methodology/ZERO-KEY-COVERAGE.md", "+53", "The methodology record: research, decisions, "
+             "limits, and rerun guidance."],
+        ], [W * 0.34, W * 0.14, W * 0.52]),
+        PageBreak(),
+    ]
+
+
+def architecture():
+    return [
+        P("6. How the new parts work", "h1"),
+        P("<b>Window registry.</b> Each window is a name and a number of hours. The 48 hour window is 48 "
+          "hours, the 72 hour window is 72 hours, and the 7 day window is 168 hours. The search request "
+          "accepts only names in the registry, so an unknown window is rejected before any source is "
+          "contacted."),
+        P("<b>Age bucket assignment.</b> The publication time of each result is converted to India Standard "
+          "Time. The age is the difference between now and that time. The first bucket whose range contains "
+          "the age is used. A missing time goes to the undated bucket. A time after now goes to the future "
+          "bucket. The rule is deterministic, so the same result always lands in the same bucket for the "
+          "same clock."),
+        P("<b>Completion payload.</b> When a search ends, the server sends the count of results in each "
+          "bucket with the totals. The page reads that map and shows a chip for each bucket that has at "
+          "least one result."),
+        P("<b>Watch mode.</b> When watch mode is on, a timer starts the same search every 2 minutes, but only "
+          "if no search is running. Each incoming result is checked against the set of canonical links seen "
+          "so far in this session. A link already seen is ignored. The counter next to the control shows how "
+          "many results the last check added."),
+        P("<b>Methodology record.</b> The record names the sources, the decisions, the limits, and the "
+          "rerun guidance. It is written so that a reader can check each statement against the code."),
+        PageBreak(),
+    ]
+
+
+def screens():
+    return [
+        P("7. The interface as it stands", "h1"),
+        P("The screenshots below were taken from the running application. The results screenshot uses sample "
+          "data that was written for the demonstration and is labelled as sample data in the file name."),
         shot("01-landing-desktop.png", "Figure 1. The landing page on a desktop screen."),
-        shot("03-live-search-no-egress.png",
-             "Figure 2. A 7 Day search run without internet access. The app reports zero results, "
-             "and each source is paused for the session with no response."),
-        shot("02-health-panel.png", "Figure 3. The health panel, with the version, policy checks and source states."),
-        shot("04-results-SYNTHETIC-DATA.png",
-             "Figure 4. Result cards with SAMPLE DATA, to show the layout. These are not real posts."),
+        shot("02-health-panel.png", "Figure 2. The health panel showing the state of each source."),
+        PageBreak(),
+        shot("03-live-search-no-egress.png", "Figure 3. A live search in an environment with no outside "
+             "access. The sources report that they cannot be reached."),
+        shot("04-results-SYNTHETIC-DATA.png", "Figure 4. Result cards with sample data. The sample data is "
+             "synthetic and is shown only to demonstrate the layout."),
+        PageBreak(),
+    ]
+
+
+def verification():
+    return [
+        P("8. Verification and what it shows", "h1"),
+        grid([
+            ["Check", "Result", "What it shows"],
+            ["Python test suite", "170 tests passing on the merged code",
+             "The bucket rules, the window registry, the request validation, and the earlier behaviour all pass."],
+            ["Frontend type check", "Passing", "The new state and the new props match their types."],
+            ["Frontend production build", "Passing", "The new interface compiles into the served bundle."],
+            ["Browser check of window choices", "Passing", "Five windows from the earlier build and the two new "
+             "windows appear in the selector in the order shown."],
+            ["Browser check of watch control", "Passing", "The control is disabled until a search has been "
+             "run, and it changes to a watching state when turned on."],
+            ["Browser check of age chips", "Not shown in this check",
+             "The check used a mocked stream without bucket counts. The server sends the counts and the unit tests "
+             "cover them, but the chips were not seen rendered end to end in this check."],
+        ], [W * 0.27, W * 0.27, W * 0.46]),
+        P("What the checks do not show: how many results the live sources return for any keyword, how often "
+          "they return them, and how close the results are to a complete list. Those questions need a live run "
+          "on a machine with open access. The build environment could not perform that run."),
+        PageBreak(),
+    ]
+
+
+def limits():
+    return [
+        P("9. Limits, stated plainly", "h1"),
+        *bullets([
+            "<b>Coverage is partial.</b> A post that no zero key source indexes will not appear, whatever the "
+            "window.",
+            "<b>Results are not real time.</b> Each search returns what the sources expose at that moment. The "
+            "cache holds results for 20 minutes.",
+            "<b>Watch mode is a 2 minute check,</b> not a live stream. Results appear after the next check.",
+            "<b>Zero view and zero follower posts appear only</b> when a source exposes them. Engagement numbers "
+            "are not guaranteed.",
+            "<b>Sources can rate limit or block requests.</b> The application backs off and pauses a source after "
+            "repeated failures.",
+            "<b>Searches and results are logged locally</b> for the operator, and cached in memory for 20 "
+            "minutes.",
+            "<b>No live benchmark has been run</b> across the sources, so no recall figure is stated.",
+            "<b>No legal review has been carried out.</b> The legal summaries reviewed in the research are "
+            "summaries and are not advice.",
+        ]),
+        PageBreak(),
+    ]
+
+
+def roadmap():
+    return [
+        P("10. Depth of the next step, if the user chooses it", "h1"),
+        P("The one route to deeper keyword coverage that the research found is the paid official API. Two "
+          "options exist. Each is a decision for the user, and neither is built in this release."),
+        grid([
+            ["Option", "What it would add", "What it would cost to run"],
+            ["Stay zero key (current)", "Partial coverage, 2 minute rechecks, age buckets",
+             "No platform cost. Limits as in section 9."],
+            ["Paid official API with the user's own key", "Keyword search over the last 7 days on the standard "
+             "tier, with a cap that the operator sets", "Reported at about $0.005 per post read. Cost is "
+             "proportional to the number of posts read (table below)."],
+        ], [W * 0.30, W * 0.38, W * 0.32]),
+        P("<b>Cost arithmetic.</b> The figures below multiply the reported read price by the number of posts. "
+          "They are arithmetic, not a quote, and the price should be checked against the official price list "
+          "before any budget is set."),
+        grid([
+            ["Posts read", "Reported cost at $0.005 per read"],
+            ["10,000", "$50"],
+            ["100,000", "$500"],
+            ["1,000,000", "$5,000"],
+            ["3,000,000 (monthly cap for self serve accounts)", "$15,000"],
+        ], [W * 0.6, W * 0.4]),
+        P("<b>Design of that option, if chosen.</b> A separate adapter would read a key from the environment, "
+          "never from the repository. It would follow the pagination token until it is absent. It would stop at "
+          "a spend cap set in configuration, and it would show the running cost on screen. Keys and results "
+          "would never be written to the repository."),
         PageBreak(),
     ]
 
 
 def install():
     return [
-        P("3. How to run it", "h1"),
-        P("You need Python 3.11 or newer and Node.js 18 or newer."),
-        glass([
-            P("<b>Steps</b>", "h2"),
-            P("1. Unzip TweetXFind-v1.0.0-source.zip and open a terminal in the folder.", "body"),
-            P("2. Create a virtual environment and activate it:", "body"),
-            P("python3 -m venv .venv", "code"),
-            P("source .venv/bin/activate        (Windows: .venv\\Scripts\\activate)", "code"),
-            P("3. Install the Python packages:", "body"),
-            P('pip install -e ".[dev]"', "code"),
-            P("4. Build the interface:", "body"),
-            P("cd frontend && npm install && npm run build && cd ..", "code"),
-            P("5. Start the server:", "body"),
-            P("python -m tweetxfind.cli serve --port 8000", "code"),
-            P("6. Open http://localhost:8000 in a browser.", "body"),
-        ]),
-        Spacer(1, 6),
-        P("<b>Command line:</b> python -m tweetxfind.cli search \"water supply\" --window 7d "
-          "--depth 50, and python -m tweetxfind.cli health.", "small"),
-        P("<b>Settings:</b> copy .env.example to .env to change the port, data folder or depth "
-          "limits. No keys or passwords are needed.", "small"),
-        PageBreak(),
-    ]
-
-
-def quality():
-    return [
-        P("4. Build checks", "h1"),
-        grid([
-            ["Check", "Result"],
-            ["Automated test suite (pytest)", "155 tests pass. Network calls are replaced by stubs."],
-            ["Zero key policy audit (scripts/audit_zero_api.py)", "49 files scanned, 0 forbidden pattern hits."],
-            ["Interface type check and production build", "Strict TypeScript and Vite build succeed."],
-            ["Server, health and source registry", "Starts and responds. All seven sources declare that they need no key."],
-            ["Streaming results (SSE)", "Status, result, done and closing frames are sent in order."],
-            ["Result times", "Shown in IST (Asia/Kolkata), for example 18 Dec, 10:20 am IST."],
-            ["Interface captures", "Screenshots and the 4K walkthrough are captured from the running app."],
-        ], [W * 0.42, W * 0.58 - 12]),
-        Spacer(1, 8),
-        P("<b>Architecture</b>", "h2"),
-        P("One Python process serves the API, a feed cache and the web interface. Each search fans "
-          "out to the enabled sources. Results from all sources enter one queue in arrival order. "
-          "Each result is scored, logged, and streamed to the browser."),
+        P("11. Install and run on Windows Command Prompt", "h1"),
+        P("These steps use the Windows Command Prompt, cmd.exe. Run them in the folder that holds the "
+          "repository."),
         *bullets([
-            "<b>Interface:</b> React 18, TypeScript, Vite. Search bar, windows, toggles, cards, health panel.",
-            "<b>Server:</b> FastAPI and uvicorn. Endpoints for streaming search, JSON search, health, sources, statistics and breaker reset.",
-            "<b>X pipeline:</b> find candidate posts, read the time from each post ID to keep only the window, then fetch full text in batches of five through four tiers.",
-            "<b>Safety:</b> a circuit breaker per source. Two challenges or three errors pause the source for the session. Rate and concurrency limits apply.",
-            "<b>Storage:</b> SQLite in WAL mode, with a 20 minute cache for full text, a result log and a search log.",
-            "<b>Time:</b> all windows and displayed times use IST (UTC+05:30).",
+            "Create the environment: <font face=\"Courier\">python -m venv .venv</font>",
+            "Activate it: <font face=\"Courier\">call .venv\\Scripts\\activate.bat</font>",
+            "Install the Python package: <font face=\"Courier\">pip install -e \".[dev]\"</font>",
+            "Install and build the interface: <font face=\"Courier\">cd frontend</font>, then "
+            "<font face=\"Courier\">npm install</font>, then <font face=\"Courier\">npm run build</font>, then "
+            "<font face=\"Courier\">cd ..</font>",
+            "Start the server: <font face=\"Courier\">python -m tweetxfind.cli serve --port 8000</font>",
+            "Open the page at <font face=\"Courier\">http://127.0.0.1:8000/</font>",
         ]),
+        P("Run the tests with <font face=\"Courier\">python -m pytest tests</font>. The npm audit on the "
+          "Windows clone reported two advisories, one moderate and one critical. They are listed here so the "
+          "operator can decide how to handle them. The forced fix was not applied, because it can change "
+          "major versions of the build tools."),
         PageBreak(),
     ]
 
 
-def terms():
+def appendix():
     return [
-        P("5. Terms and policy design", "h1"),
-        P("The application is built around three rules. It uses no API keys and no logins, so it "
-          "holds no credentials and stores no session cookies. It does not solve CAPTCHAs or get "
-          "around challenges: a source that presents one is paused for the session. It links to "
-          "the original site and does not republish content. The policy audit fails the build if "
-          "any keyed dependency is added."),
-        P("Each source keeps its own terms of service and its own rules for automated access. "
-          "Those terms govern how a source's content may be used, and they are separate from the "
-          "design rules above."),
-        P("The app runs on the user's own computer. Anyone who sets it up for other people takes on "
-          "the responsibility for how it is hosted and used."),
+        P("12. Traceability appendix", "h1"),
+        P("Each row ties a claim in this report to the commit, the file, and the record that hold it."),
+        grid([
+            ["Claim", "Commit or pull request", "Location in the repository"],
+            ["Five windows before the change", "db4b114 (main before this change)", "tweetxfind/config.py"],
+            ["Windows of 48 and 72 hours added", "fca00e4, merged in 6410a27 (PR 4)", "tweetxfind/config.py"],
+            ["Age buckets assigned", "fca00e4", "tweetxfind/timeutil.py"],
+            ["Bucket counts in the completion event", "fca00e4", "tweetxfind/stream.py, tweetxfind/models.py"],
+            ["Watch mode and deduplication", "fca00e4", "frontend/src/App.tsx"],
+            ["Bucket chips in the status bar", "fca00e4", "frontend/src/components/StatsBar.tsx"],
+            ["Methodology record", "fca00e4", "docs/methodology/ZERO-KEY-COVERAGE.md"],
+            ["Tests of the new rules", "fca00e4", "tests/test_buckets.py"],
+            ["Earlier report removed before this one", "e89d5f1", "docs/report/"],
+            ["Demo video and subtitles", "26bb4d3", "docs/report/TweetXFind-Demo-4K.mp4 and .srt"],
+            ["Report generator", "This release", "scripts/build_report.py"],
+        ], [W * 0.36, W * 0.30, W * 0.34]),
+        P("<b>Sequence of the work.</b> The starting point was reviewed, then the requirements were broken down, "
+          "then the research was run, then the decisions were taken with the user, then the change set was "
+          "written, tested, merged, and documented in this report. The record of each step is in the commits "
+          "listed above."),
+        PageBreak(),
     ]
 
 
 def build():
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    doc = SimpleDocTemplate(
-        str(OUT), pagesize=A4, leftMargin=MARGIN, rightMargin=MARGIN,
-        topMargin=20 * mm, bottomMargin=20 * mm,
-        title="TweetXFind Product Report", author="TweetXFind",
-        subject="What it does, how to use it, how to run it",
-    )
+    doc = SimpleDocTemplate(str(OUT), pagesize=A4, leftMargin=MARGIN, rightMargin=MARGIN,
+                            topMargin=18 * mm, bottomMargin=20 * mm,
+                            title="TweetXFind Product Report v3", author="TweetXFind")
     story = []
-    for part in (cover(), overview(), how_to_use(), install(), quality(), terms()):
-        story.extend(part)
+    for part in (cover, summary, starting_point, requirements, research, decisions, changes,
+                 architecture, screens, verification, limits, roadmap, install, appendix):
+        story += part()
     doc.build(story, onFirstPage=on_page, onLaterPages=on_page)
-    print(f"wrote {OUT.relative_to(ROOT)}")
+    print("wrote", OUT)
 
 
 if __name__ == "__main__":
