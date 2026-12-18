@@ -209,7 +209,17 @@ class SearchRun:
             breakers=breaker.snapshot(),
             dropped_out_of_window=self.dropped_out_of_window,
             hydrated=self.hydrated_count,
+            buckets=self._bucket_counts(),
         )
+
+    def _bucket_counts(self) -> dict[str, int]:
+        from .timeutil import age_bucket
+
+        out: dict[str, int] = {}
+        for r in self.results:
+            label = age_bucket(r.published_at)
+            out[label] = out.get(label, 0) + 1
+        return out
 
     # -- buffered (JSON API) ------------------------------------------------
 

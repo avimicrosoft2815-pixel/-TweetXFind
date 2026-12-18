@@ -67,6 +67,8 @@ AUDIT_ALLOWLIST: tuple[str, ...] = (
 
 TIME_WINDOWS: dict[str, int | None] = {
     "24h": 24,
+    "48h": 48,
+    "72h": 72,
     "7d": 24 * 7,
     "10d": 24 * 10,
     "30d": 24 * 30,

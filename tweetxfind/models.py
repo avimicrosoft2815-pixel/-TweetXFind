@@ -58,7 +58,7 @@ class SearchResult(BaseModel):
 
 class SearchRequest(BaseModel):
     q: str = Field(min_length=1, max_length=512)
-    window: Literal["24h", "7d", "10d", "30d", "any"] = "24h"
+    window: Literal["24h", "48h", "72h", "7d", "10d", "30d", "any"] = "24h"
     depth: int = Field(default=50, ge=1, le=150)
     channels: tuple[str, ...] | None = None  # None = all registered
 
@@ -85,6 +85,7 @@ class StreamDone(BaseModel):
     breakers: dict[str, str]
     dropped_out_of_window: int = 0
     hydrated: int = 0
+    buckets: dict[str, int] = Field(default_factory=dict)
 
 
 class HealthReport(BaseModel):
