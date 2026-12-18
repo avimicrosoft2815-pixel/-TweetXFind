@@ -1,0 +1,39 @@
+1
+00:00:04,609 --> 00:00:07,609
+Open the app in any browser. No account. No API key.
+
+2
+00:00:08,219 --> 00:00:10,819
+One search bar. Seven public sources.
+
+3
+00:00:11,788 --> 00:00:14,788
+Pick a time window. Every window is measured in IST.
+
+4
+00:00:15,654 --> 00:00:18,454
+Switch sources on or off. Reddit is now off.
+
+5
+00:00:20,419 --> 00:00:22,819
+Type a keyword, then press search.
+
+6
+00:00:22,909 --> 00:00:27,509
+Sources are queried live. Without internet access, each source reports no response and is paused.
+
+7
+00:00:28,871 --> 00:00:32,471
+The health panel shows the server status and every policy check.
+
+8
+00:00:34,475 --> 00:00:39,275
+Sample data, shown for layout only. Each result shows its source, severity, relevance and IST time.
+
+9
+00:00:40,714 --> 00:00:43,714
+Engagement numbers appear where the source provides them.
+
+10
+00:00:44,767 --> 00:00:48,767
+Open source takes you to the original page in a new tab. Nothing is stored until you click.
