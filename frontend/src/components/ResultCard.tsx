@@ -13,17 +13,20 @@ function fmtTime(iso: string | null): string {
   if (!iso) return "";
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "";
-  // Always render in the viewer's locale — server stores IST-aware values.
-  return d.toLocaleString(undefined, {
-    month: "short",
-    day: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
+  // Strict IST display regardless of the viewer's timezone (product requirement).
+  return (
+    d.toLocaleString("en-IN", {
+      timeZone: "Asia/Kolkata",
+      month: "short",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    }) + " IST"
+  );
 }
 
 const CHANNEL_ICONS: Record<string, string> = {
-  x: "𝕏",
+  x: "X",
   reddit: "reddit",
   threads: "threads",
   ddg_news: "news",
@@ -63,10 +66,10 @@ export function ResultCard({ r }: { r: SearchResult }) {
 
       {r.engagement && (
         <div className="engagement">
-          <span title="Likes">♥ {fmtNumber(r.engagement.likes)}</span>
-          <span title="Retweets">⇄ {fmtNumber(r.engagement.retweets)}</span>
-          <span title="Replies">💬 {fmtNumber(r.engagement.replies)}</span>
-          <span title="Views">👁 {fmtNumber(r.engagement.views)}</span>
+          <span title="Likes">likes {fmtNumber(r.engagement.likes)}</span>
+          <span title="Reposts">reposts {fmtNumber(r.engagement.retweets)}</span>
+          <span title="Replies">replies {fmtNumber(r.engagement.replies)}</span>
+          <span title="Views">views {fmtNumber(r.engagement.views)}</span>
         </div>
       )}
 
