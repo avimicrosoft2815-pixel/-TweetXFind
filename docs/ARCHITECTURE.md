@@ -109,7 +109,7 @@ uses snowflake-decoded UTC converted to IST.
 - **Severity** (`severity.py`): 4 levels. False-positive guards: bare "war"
   never matches; single-source CRITICAL requires ≥2 high-impact hits, else
   WARNING.
-- **BM25** (`bm25.py`): k1=1.5, b=0.75; corpus = running arrival-order
+- **BM25** (`bm25.py`): k1=1.2, b=0.75; corpus = running arrival-order
   corpus including self (first result scores > 0). Tiers: high / possible /
   low by normalized score.
 
