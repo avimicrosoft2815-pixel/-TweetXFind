@@ -272,6 +272,112 @@ def research():
     ]
 
 
+def literature():
+    return [
+        P("3a. Literature review", "h1"),
+        P("A targeted search of the academic literature found eleven works that bear on keyword search "
+          "coverage of social platforms. The summaries below come from abstracts and the excerpts returned by "
+          "search. They are not a full reading of each paper, and each one is listed with its venue so that a "
+          "reader can go to the original. The table records what each work found and what it changes in this "
+          "design."),
+        grid([
+            ["Work", "Finding", "Effect on this design"],
+            ["Tromble, Storz, Stockmann (2017), SSRN 3079927",
+             "Keyword search and streaming samples rarely return the full population. Systematic differences "
+             "bias findings in most datasets tested. Search returns top content, not all matches.",
+             "Coverage is labelled partial. No completeness claim is made."],
+            ["Morstatter, Pfeffer, Liu, Carley (2013), ICWSM, arXiv 1306.5204",
+             "The streaming sample covered about 43.5 percent of matching Firehose data per day on average. "
+             "Coverage fell as matching volume rose. Top hashtag rankings were unreliable.",
+             "Volume figures from a source are treated as a lower bound, never as a total."],
+            ["Morstatter, Pfeffer, Liu (2014), WWW companion, When is it biased",
+             "A 1 percent sample can be used to detect time windows where the streaming sample is biased.",
+             "A reference sample is the known method for bias detection. It is listed in section 3b."],
+            ["Pfeffer, Mayer, Morstatter (2018), EPJ Data Science 7:50",
+             "The 1 percent sample can be steered. The authors report that about 100 injected accounts were "
+             "enough to shift a topic sample.",
+             "No sample is treated as random. Source manipulation is named as a risk."],
+            ["Poudel and Weninger (2024), WWW 2024, arXiv 2401.15479",
+             "Search engine result pages favour popular posts and under represent political, explicit and "
+             "vulgar posts. Sentiment is more positive. Topical gaps are large. The authors conclude that "
+             "search engine results are not a viable replacement for social media API access.",
+             "Most important limit for this design. The zero key path reads search engine indexes, so zero view "
+             "and zero follower posts are unlikely to appear. Stated in section 9."],
+            ["Pfeffer, Mooseder, Lasser, Hammer, Stritzel, Garcia (2023), ICWSM 17(1):720 to 729",
+             "The academic full archive endpoint can produce almost complete samples for many search terms. The "
+             "v2 endpoint gave better samples than v1.1.",
+             "The only route in this literature to near complete samples is the paid full archive. It is the "
+             "basis of roadmap option 2 in section 10."],
+            ["Pfeffer, Matter, Jaidka and others (2023), ICWSM, arXiv 2301.11429",
+             "A complete 24 hour dataset of 375 million posts from 21 September 2022 was published as a baseline.",
+             "A candidate benchmark for measuring recall. Not used in this release."],
+            ["Bruns and Weller (2014), Aslib Journal of Information Management 66(3)",
+             "Representativeness and validity are the main challenges. The choice of hashtag or keyword creates "
+             "bias that must be declared.",
+             "Keyword choice and source choice are declared in the methodology document."],
+            ["VBEST, EPJ Data Science (2022), article 9",
+             "Probability based sampling through the search endpoint gave lower overall bias than common search "
+             "methods. Earlier work sampled random user IDs and then collected all of their posts.",
+             "A possible method for the paid tier. Not built in this release."],
+            ["Variation across Scales, arXiv 2003.09557 (2020)",
+             "Under rate limits, filtered streams lost 47.28 and 8.47 percent of posts in two sample sets. Rate "
+             "limit messages estimate the missing volume with low error.",
+             "A way to disclose loss. Sources in this build do not expose such messages, so it is a future step."],
+            ["Sampled datasets and polarization, arXiv 2406.19867 (2024)",
+             "Keyword samples can be representative only when keywords are chosen with great care. Poor "
+             "keywords cause substantial political bias.",
+             "Keyword choice is the user's responsibility and is stated on screen and in the methodology."],
+        ], [W * 0.27, W * 0.41, W * 0.32]),
+        PageBreak(),
+    ]
+
+
+def methods():
+    return [
+        P("3b. Methods catalogue", "h1"),
+        P("Fifteen distinct methods appear in the works above. Each one needs either a complete reference "
+          "dataset or live access to a platform. None was run in this build, because the build environment "
+          "cannot reach the platform or the open search sources. The catalogue records what each method does "
+          "so that a later run can be designed without guesswork. Methods beyond these fifteen were not found "
+          "in the search results and are not listed."),
+        grid([
+            ["Method", "What it measures", "Source work", "Needs"],
+            ["M1 Firehose comparison", "Coverage of a sample against the full stream", "Morstatter 2013",
+             "Complete data"],
+            ["M2 Daily coverage ratio", "Sample count divided by complete count, per day", "Morstatter 2013",
+             "Complete data"],
+            ["M3 Kendall tau on top hashtags", "Agreement of ranked hashtag lists", "Morstatter 2013; Tromble 2017",
+             "Complete data"],
+            ["M4 Logit on sampling", "Which post features predict inclusion in a sample", "Tromble 2017",
+             "Complete data"],
+            ["M5 Bootstrap bias window", "Time windows where a sample deviates by more than 3 sigma",
+             "Morstatter 2014", "Reference sample"],
+            ["M6 OLS on daily keyword counts", "Trend match between sample and complete data",
+             "Pfeffer et al. 2019 (Representing the Twittersphere)", "Complete data"],
+            ["M7 Rate limit loss estimate", "Missing volume from rate limit messages", "arXiv 2003.09557",
+             "Rate limit messages"],
+            ["M8 Random user ID sampling", "Probability sample from random account identifiers",
+             "Hino and Fahey, cited in VBEST 2022", "Account identifiers"],
+            ["M9 VBEST", "Velocity based probability sample through search", "VBEST 2022", "Search endpoint"],
+            ["M10 Seed account collection", "All posts by chosen accounts and their replies or shares",
+             "arXiv 2406.19867", "Account list"],
+            ["M11 Keyword selection check", "Bias from chosen keywords", "arXiv 2406.19867", "Complete data"],
+            ["M12 Search result page comparison", "Bias of search engine results against complete data",
+             "Poudel and Weninger 2024", "Complete data"],
+            ["M13 Sample injection test", "Whether a sample can be steered by seeded posts",
+             "Pfeffer, Mayer, Morstatter 2018", "Live platform access"],
+            ["M14 Account over representation", "Accounts that appear more often than expected",
+             "Pfeffer, Mayer, Morstatter 2018", "Sample data"],
+            ["M15 Complete day baseline", "A full 24 hour set to test recall against",
+             "Pfeffer et al. 2023", "Published dataset"],
+        ], [W * 0.27, W * 0.33, W * 0.24, W * 0.16]),
+        P("<b>Result of the catalogue.</b> No method above can estimate the recall of this tool using only the "
+          "zero key sources, because each one needs a complete reference or live platform access. That is the "
+          "reason the limits in section 9 are stated as they are."),
+        PageBreak(),
+    ]
+
+
 def decisions():
     return [
         P("4. Decisions and the reasons for them", "h1"),
@@ -403,6 +509,9 @@ def limits():
             "<b>Watch mode is a 2 minute check,</b> not a live stream. Results appear after the next check.",
             "<b>Zero view and zero follower posts appear only</b> when a source exposes them. Engagement numbers "
             "are not guaranteed.",
+            "<b>Search engine results are biased toward popular posts.</b> A 2024 comparison found that search "
+            "engine result pages under represent political, explicit and vulgar posts and leave large topical gaps. "
+            "This build depends on search engine indexes, so the same bias applies here.",
             "<b>Sources can rate limit or block requests.</b> The application backs off and pauses a source after "
             "repeated failures.",
             "<b>Searches and results are logged locally</b> for the operator, and cached in memory for 20 "
@@ -500,7 +609,7 @@ def build():
                             topMargin=18 * mm, bottomMargin=20 * mm,
                             title="TweetXFind Product Report v3", author="TweetXFind")
     story = []
-    for part in (cover, summary, starting_point, requirements, research, decisions, changes,
+    for part in (cover, summary, starting_point, requirements, research, literature, methods, decisions, changes,
                  architecture, screens, verification, limits, roadmap, install, appendix):
         story += part()
     doc.build(story, onFirstPage=on_page, onLaterPages=on_page)
