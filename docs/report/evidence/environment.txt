@@ -1,0 +1,33 @@
+Environment of the proof of concept run (build sandbox)
+Python 3.11.2
+v22.22.3
+10.9.8
+git HEAD: 66211d7
+
+Merged change history (main, newest first)
+6410a27 Merge pull request #4 from avimicrosoft2815-pixel/arena/fe8e4c37-tweetxfind
+fca00e4 Add 48h/72h windows, age buckets, watch mode and zero-key methodology
+db4b114 Merge pull request #3 from avimicrosoft2815-pixel/arena/fe8e4c37-tweetxfind
+26bb4d3 Add 4K walkthrough video and subtitles (SRT)
+e89d5f1 Replace product report with done-only v2; remove previous report PDF
+a0cf82c Merge pull request #2 from avimicrosoft2815-pixel/arena/fe8e4c37-tweetxfind
+f51c38b Final report: plain labels for engagement icons, clearer paused-source wording, refreshed screenshots
+8a97d0e Show result times in IST; rebuild report with real screenshots
+3f756fe Merge pull request #1 from avimicrosoft2815-pixel/arena/fe8e4c37-tweetxfind
+3c89391 Add engineering & verification report (PDF) and generator
+117ee70 TweetXFind v1.0.0: zero-key open-web keyword search
+c3b3cbb Initial commit
+
+Diff stat of the zero key expansion (db4b114 to 6410a27)
+ docs/methodology/ZERO-KEY-COVERAGE.md      | 53 +++++++++++++++++
+ frontend/src/App.tsx                       | 94 ++++++++++++++++++++++--------
+ frontend/src/components/StatsBar.tsx       | 10 +++-
+ frontend/src/components/WindowSelector.tsx |  2 +
+ frontend/src/styles.css                    | 45 ++++++++++++++
+ frontend/src/types.ts                      |  3 +-
+ tests/test_buckets.py                      | 56 ++++++++++++++++++
+ tweetxfind/config.py                       |  2 +
+ tweetxfind/models.py                       |  3 +-
+ tweetxfind/stream.py                       | 10 ++++
+ tweetxfind/timeutil.py                     | 22 +++++++
+ 11 files changed, 274 insertions(+), 26 deletions(-)

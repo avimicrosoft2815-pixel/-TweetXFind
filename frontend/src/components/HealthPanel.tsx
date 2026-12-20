@@ -28,12 +28,16 @@ export function HealthPanel() {
     };
   }, []);
 
-  const status = error ? "down" : report?.status ?? "…";
+  const status = error ? "unreachable" : report?.status ?? "…";
   const cls = status === "ok" ? "ok" : status === "degraded" ? "warn" : "down";
 
   return (
     <div className="health">
-      <button className={`health-dot ${cls}`} onClick={() => setOpen(!open)} title="System health">
+      <button
+        className={`health-dot ${cls}`}
+        onClick={() => setOpen(!open)}
+        title={error ? `health check failed: ${error}` : "System health"}
+      >
         {status}
       </button>
       {open && report && (
@@ -62,7 +66,18 @@ export function HealthPanel() {
           </div>
         </div>
       )}
-      {open && error && <div className="health-pop">backend unreachable: {error}</div>}
+      {open && error && (
+        <div className="health-pop">
+          <div className="hp-row">health check failed</div>
+          <div className="hp-row policy">
+            <code>{error}</code>
+          </div>
+          <div className="hp-row">
+            Search still works if this message is the only problem. Open <code>/api/health</code> in
+            the browser address bar to see the raw response.
+          </div>
+        </div>
+      )}
     </div>
   );
 }
