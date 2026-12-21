@@ -22,7 +22,7 @@ def test_health_ok(client):
     body = resp.json()
     assert body["status"] in ("ok", "degraded")
     assert body["requires_key"] is None
-    assert body["product"] == "TweetXFind"
+    assert body["product"] == "ENGN-F1"
     names = [c["name"] for c in body["channels"]]
     assert set(names) == {"x", "reddit", "threads", "ddg_news", "bbc", "reuters", "aljazeera"}
 

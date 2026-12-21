@@ -1,4 +1,4 @@
-"""Shared layout kit for the TweetXFind PDFs (black and gold glass theme).
+"""Shared layout kit for the ENGN-F1 PDFs (black and gold glass theme).
 
 Used by scripts/build_reports.py. Content flows without forced page breaks so that
 no page is left mostly empty. Code listings are read from the repository at build time.
@@ -31,7 +31,7 @@ PAGE_W, PAGE_H = A4
 MARGIN = 18 * mm
 W = PAGE_W - 2 * MARGIN
 
-FOOTER = {"label": "TweetXFind"}
+FOOTER = {"label": "ENGN-F1"}
 
 
 def _lerp(c1, c2, t):

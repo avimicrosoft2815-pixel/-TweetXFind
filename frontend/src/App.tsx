@@ -165,7 +165,7 @@ export default function App() {
         <div className="brand">
           <span className="logo" aria-hidden="true" />
           <h1>
-            TweetX<span className="accent">Find</span>
+            ENGN-<span className="accent">F1</span>
           </h1>
           <span className="tagline">open-web keyword intelligence</span>
         </div>

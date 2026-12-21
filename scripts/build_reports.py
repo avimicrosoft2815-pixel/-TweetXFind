@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Build the two TweetXFind PDFs: the Methodology report and the Proof of concept report.
+"""Build the two ENGN-F1 PDFs: the Methodology report and the Proof of concept report.
 
 Outputs:
-  docs/report/TweetXFind-Methodology.pdf
-  docs/report/TweetXFind-POC.pdf
+  docs/report/ENGN-F1-Methodology.pdf
+  docs/report/ENGN-F1-POC.pdf
 Requires reportlab. Images come from docs/report/screenshots, evidence text from docs/report/evidence,
 and code listings are read from the repository at build time.
 """
@@ -54,7 +54,7 @@ def build(out_name, footer, cover_flow, body):
     out = OUT_DIR / out_name
     doc = SimpleDocTemplate(
         str(out), pagesize=kit.A4, leftMargin=kit.MARGIN, rightMargin=kit.MARGIN,
-        topMargin=18 * kit.mm, bottomMargin=20 * kit.mm, title=footer, author="TweetXFind",
+        topMargin=18 * kit.mm, bottomMargin=20 * kit.mm, title=footer, author="ENGN-F1",
     )
     story = flatten(cover_flow + body)
     doc.build(story, onFirstPage=kit.on_page, onLaterPages=kit.on_page)
@@ -64,38 +64,38 @@ def build(out_name, footer, cover_flow, body):
 
 def main() -> None:
     meth_cover = cover(
-        "TweetXFind",
+        "ENGN-F1",
         "Methodology: research, design, algorithms, evaluation and limits",
         [
-            "This document explains how TweetXFind was designed, why each decision was taken, how each algorithm works, "
+            "This document explains how ENGN-F1 was designed, why each decision was taken, how each algorithm works, "
             "and how each claim can be checked against the repository.",
-            "Scope line: TweetXFind uses only public, keyless sources. It does not provide complete keyword coverage, "
+            "Scope line: ENGN-F1 uses only public, keyless sources. It does not provide complete keyword coverage, "
             "it does not provide live retrieval of every post, and it does not use the official platform API.",
-            "Companion document: TweetXFind-POC.pdf records the proof of concept and its evidence.",
+            "Companion document: ENGN-F1-POC.pdf records the proof of concept and its evidence.",
         ],
     )
     build(
-        "TweetXFind-Methodology.pdf",
-        "TweetXFind  |  Methodology",
+        "ENGN-F1-Methodology.pdf",
+        "ENGN-F1  |  Methodology",
         meth_cover,
         meth.content() + meth.content_part2() + meth.content_part3() + meth.content_part4()
         + meth.content_part5() + meth.content_part6() + meth.content_appendix_b(),
     )
 
     poc_cover = cover(
-        "TweetXFind",
+        "ENGN-F1",
         "Proof of concept: what was built, what was run, and what the evidence shows",
         [
             "This document records the proof of concept end to end, from the search box to the age chips, and the "
             "evidence files that back each statement.",
             "It also states what the proof of concept cannot show, including live results from the discovery sources, "
             "which the build environment could not reach.",
-            "Companion document: TweetXFind-Methodology.pdf explains the method and the decisions.",
+            "Companion document: ENGN-F1-Methodology.pdf explains the method and the decisions.",
         ],
     )
     build(
-        "TweetXFind-POC.pdf",
-        "TweetXFind  |  Proof of concept",
+        "ENGN-F1-POC.pdf",
+        "ENGN-F1  |  Proof of concept",
         poc_cover,
         poc.content() + poc.content2() + poc.content3() + poc.content4() + poc.content5(),
     )

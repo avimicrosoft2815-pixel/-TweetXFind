@@ -1,4 +1,4 @@
-"""Content of the TweetXFind Methodology report. Prose uses no hyphens by house rule."""
+"""Content of the ENGN-F1 Methodology report. Prose uses no hyphens by house rule."""
 
 from __future__ import annotations
 
@@ -36,18 +36,18 @@ def content():
 
     f += [
         P("1. Purpose and reading guide", "h1"),
-        P("This document describes the methodology behind TweetXFind. It explains the problem the tool was asked "
+        P("This document describes the methodology behind ENGN-F1. It explains the problem the tool was asked "
           "to solve, the constraints that shape every choice, the research that was carried out, the design "
           "decisions and the reasons for them, the algorithms that implement the design, the evaluation that "
           "would be needed to measure retrieval quality, the limits that remain, and the procedure for reproducing "
-          "each statement. A companion document, TweetXFind-POC.pdf, records the proof of concept that was run and "
+          "each statement. A companion document, ENGN-F1-POC.pdf, records the proof of concept that was run and "
           "the evidence it produced."),
         P("The document is written for three readers. A reviewer checks whether the method is sound. An operator "
           "checks what the tool can and cannot be trusted to do. An engineer checks how a claim maps to code. Each "
           "section states its claim, the evidence for it, and the boundary of that evidence."),
         glass([
             P("<b>Scope statement</b>", "h3"),
-            P("TweetXFind is a local keyword search tool that combines public, keyless discovery channels and "
+            P("ENGN-F1 is a local keyword search tool that combines public, keyless discovery channels and "
               "presents the matches with publication ages in India Standard Time. It does not provide complete "
               "keyword coverage of any platform, it does not provide live retrieval in the strict sense, and it "
               "does not use the official platform API. These three exclusions are design decisions and are argued "
@@ -107,7 +107,7 @@ def content():
 
     f += [
         P("3. Constraints that shape the design", "h1"),
-        P("Every design choice in TweetXFind sits inside six constraints. Each constraint has an owner, a source, and a "
+        P("Every design choice in ENGN-F1 sits inside six constraints. Each constraint has an owner, a source, and a "
           "test in the codebase that enforces it where enforcement is possible."),
         grid([
             ["Constraint", "Owner and source", "How it is enforced"],
@@ -253,7 +253,7 @@ def content_part3():
     f = []
     f += [
         P("6. Source landscape and channel design", "h1"),
-        P("TweetXFind searches seven keyless channels in parallel. Each channel implements the same contract: it "
+        P("ENGN-F1 searches seven keyless channels in parallel. Each channel implements the same contract: it "
           "accepts a query plan and a context, honours its circuit breaker before any network call, applies the "
           "window filter before emitting a result, and returns the number of results it emitted. A channel that "
           "fails returns zero and never stops the stream. The table lists the channels as registered in the code, "
@@ -491,7 +491,7 @@ def content_part5():
 
     f += [
         P("13. Policy, privacy and security", "h1"),
-        P("TweetXFind stores what it needs for the search and nothing else. Searches and results are logged locally for "
+        P("ENGN-F1 stores what it needs for the search and nothing else. Searches and results are logged locally for "
           "the operator, and results are cached in memory for 20 minutes. The product has no user accounts and sends "
           "no analytics. The interface footer states the policy in plain words: zero API keys, zero logins, zero CAPTCHA "
           "bypass, no VPN, Tor or Docker."),

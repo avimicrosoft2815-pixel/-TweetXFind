@@ -1,4 +1,4 @@
-"""Settings and policy constants for TweetXFind.
+"""Settings and policy constants for ENGN-F1.
 
 Every setting is environment-overridable, but the POLICY constants below are
 not: they encode the non-negotiable constraints (zero keys, zero login,

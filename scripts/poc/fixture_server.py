@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""POC launcher: the real TweetXFind server with one deterministic fixture channel.
+"""POC launcher: the real ENGN-F1 server with one deterministic fixture channel.
 
 The build sandbox cannot reach the live sources, so this launcher replaces the
 live channels with one fixture channel whose results have known ages. It exists

@@ -1,4 +1,4 @@
-/* TweetXFind — dark OSINT dashboard theme */
+/* ENGN-F1 — dark OSINT dashboard theme */
 
 :root {
   --bg: #0a0f1a;
@@ -771,4 +771,213 @@ body {
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 1px 8px;
+}
+
+/* =====================================================================
+   ENGN-F1 glass layer (glassmorphism). Overrides the base theme above.
+   Translucent panels, backdrop blur, inner highlight, soft shadow.
+   ===================================================================== */
+
+:root {
+  --glass-bg: rgba(18, 26, 43, 0.55);
+  --glass-bg-strong: rgba(22, 32, 51, 0.72);
+  --glass-line: rgba(255, 255, 255, 0.09);
+  --glass-line-strong: rgba(0, 229, 168, 0.35);
+  --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --glass-shadow: 0 10px 40px -12px rgba(0, 0, 0, 0.55);
+  --glass-blur: blur(18px) saturate(140%);
+}
+
+body {
+  background:
+    radial-gradient(1000px 520px at 85% -12%, rgba(0, 229, 168, 0.12), transparent 60%),
+    radial-gradient(800px 480px at -8% 22%, rgba(77, 163, 255, 0.10), transparent 60%),
+    radial-gradient(700px 500px at 55% 110%, rgba(255, 140, 66, 0.06), transparent 60%),
+    linear-gradient(180deg, #070b14 0%, #0a0f1a 100%);
+  min-height: 100vh;
+}
+
+html {
+  background: #070b14;
+}
+
+/* Header: floating glass bar */
+.top {
+  position: sticky;
+  top: 10px;
+  z-index: 20;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--glass-shadow), var(--glass-shine);
+}
+
+.brand h1 {
+  letter-spacing: 0.02em;
+}
+
+.brand .logo {
+  box-shadow: 0 0 0 4px rgba(0, 229, 168, 0.12), 0 0 18px rgba(0, 229, 168, 0.55);
+}
+
+/* Search and controls: glass panels */
+.searchbar,
+.controls {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--glass-shadow), var(--glass-shine);
+  border-radius: 16px;
+}
+
+.searchbar {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.searchbar:focus-within {
+  border-color: var(--glass-line-strong);
+  box-shadow: 0 0 0 4px rgba(0, 229, 168, 0.12), var(--glass-shadow);
+}
+
+.controls {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Pills: glass chips with a clear active state */
+.window-pill,
+.channel-pill,
+.watch-toggle,
+.stat.bucket,
+.tz-badge {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--glass-line);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.window-pill:hover,
+.channel-pill:hover,
+.watch-toggle:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.window-pill.active,
+.window-pill[aria-pressed="true"],
+.channel-pill.on,
+.channel-pill[aria-pressed="true"] {
+  border-color: var(--glass-line-strong);
+  background: rgba(0, 229, 168, 0.10);
+  box-shadow: 0 0 0 1px rgba(0, 229, 168, 0.08), 0 6px 18px -8px rgba(0, 229, 168, 0.5);
+}
+
+/* Result cards: frosted glass with hover lift */
+.card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-line);
+  border-radius: 16px;
+  box-shadow: var(--glass-shadow), var(--glass-shine);
+  transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 229, 168, 0.28);
+  box-shadow: 0 16px 44px -14px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 229, 168, 0.12), var(--glass-shine);
+}
+
+/* Stats bar and footer as a thin glass strip */
+.stats,
+.foot {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--glass-line);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.stats {
+  padding: 10px 14px;
+}
+
+.foot {
+  padding: 10px 14px;
+  margin-top: 26px;
+}
+
+/* Health badge and popover */
+.health-pop {
+  background: rgba(14, 21, 36, 0.88);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--glass-shadow);
+  border-radius: 14px;
+}
+
+/* Empty state as a centred glass card */
+.empty {
+  margin: 48px auto;
+  max-width: 560px;
+  padding: 28px;
+  border-radius: 18px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--glass-shadow), var(--glass-shine);
+  text-align: center;
+}
+
+.error-banner {
+  background: rgba(255, 84, 112, 0.12);
+  border: 1px solid rgba(255, 84, 112, 0.35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 12px;
+}
+
+/* Focus rings for keyboard users */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid rgba(0, 229, 168, 0.6);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .window-pill,
+  .channel-pill,
+  .watch-toggle,
+  .searchbar {
+    transition: none;
+  }
+  .card:hover,
+  .window-pill:hover,
+  .channel-pill:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .top {
+    position: static;
+    border-radius: 14px;
+  }
+  .controls,
+  .card,
+  .empty {
+    border-radius: 14px;
+  }
 }

@@ -54,7 +54,7 @@ def _cmd_probe(args: argparse.Namespace) -> int:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="tweetxfind",
-        description="Zero-API-key open-web keyword search (TweetXFind).",
+        description="Zero-API-key open-web keyword search (ENGN-F1).",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 

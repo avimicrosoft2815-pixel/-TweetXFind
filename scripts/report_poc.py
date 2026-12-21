@@ -1,4 +1,4 @@
-"""Content of the TweetXFind proof of concept (POC) report. Prose uses no hyphens by house rule."""
+"""Content of the ENGN-F1 proof of concept (POC) report. Prose uses no hyphens by house rule."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ def content():
     f = []
     f += [
         P("1. Objective of the proof of concept", "h1"),
-        P("The proof of concept (POC) shows that the TweetXFind pipeline works from the search box to the age chips, "
+        P("The proof of concept (POC) shows that the ENGN-F1 pipeline works from the search box to the age chips, "
           "and it records what was run, what it produced, and what it could not show. It was built to answer four "
           "questions. Does the server accept a window, run channels, and emit a completion event with bucket counts. "
           "Does the browser show one chip per non empty bucket and the right number of cards. Does the health report "
