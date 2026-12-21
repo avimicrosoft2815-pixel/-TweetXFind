@@ -77,7 +77,7 @@ TIME_WINDOWS: dict[str, int | None] = {
 DEFAULT_WINDOW = "24h"
 DEFAULT_DEPTH = 50
 MAX_DEPTH = 150          # server hard ceiling (UI slider max = 100)
-DEFAULT_CHANNELS = ("x", "reddit", "threads", "ddg_news", "bbc", "reuters", "aljazeera")
+DEFAULT_CHANNELS = ("x", "reddit", "threads", "ddg_news", "bbc", "reuters", "aljazeera", "gdelt", "mastodon")
 
 # X pipeline tuning (ULTRA_PROMPT.md §3)
 X_BRAVE_MAX_PAGES = int(os.environ.get("X_BRAVE_MAX_PAGES", "3"))
@@ -118,6 +118,16 @@ STEALTH_UA_POOL: tuple[str, ...] = (
 REUTERS_SITEMAP_URL = "https://www.reuters.com/arc/outboundfeeds/news-sitemap/?outputType=xml"
 BBC_RSS_URL = "https://feeds.bbci.co.uk/news/world/rss.xml"
 GOOGLE_NEWS_RSS_URL = "https://news.google.com/rss/search"
+# GDELT DOC 2.0: keyless news search. GDELT asks for one request every 5 seconds.
+GDELT_DOC_URL = "https://api.gdeltproject.org/api/v2/doc/doc"
+GDELT_MIN_INTERVAL_S = 5.0
+GDELT_MAX_RECORDS = 250
+# Mastodon public hashtag timelines: keyless where the instance allows it.
+MASTODON_INSTANCES: tuple[str, ...] = tuple(
+    h.strip() for h in os.environ.get("MASTODON_INSTANCES", "mastodon.social").split(",") if h.strip()
+)
+MASTODON_LIMIT = 40
+MASTODON_MAX_TAGS = 3
 
 # SSE / server
 SSE_DONE_GRACE_S = 0.0

@@ -51,7 +51,7 @@ def body():
                "The main findings are these."))
     f += kit.bullets([
         "<b>X and Twitter:</b> no zero-key route is acceptable under the rules. The 200 result work in the "
-        "Avi reports depended on public Nitter mirrors. That is an unofficial mirror of X content, so it is "
+        "Avi reports depended on public public X mirrors. That is an unofficial mirror of X content, so it is "
         "excluded here, and this report does not reproduce it.",
         "<b>News:</b> GDELT DOC 2.0 is a documented keyless search over news from 65 languages. It is "
         "rate limited and covers only the last three months, so it is a good candidate for a news channel.",
@@ -106,7 +106,7 @@ def body():
          "<b>Review</b> per publisher terms"],
         ["Official X API", "Paid X API with key", "Key and payment",
          "Official search, but paid and keyed.", "<b>Exclude</b> (key required)"],
-        ["Nitter mirrors (used by the 200 result work)", "Unofficial mirror of X pages",
+        ["public X mirrors (used by the 200 result work)", "Unofficial mirror of X pages",
          "No key", "Unofficial mirror of X content. Availability depends on each mirror.",
          "<b>Exclude</b> (unofficial X access)"],
         ["Browser session reuse (OpenCLI in the briefing)", "Drives the user's logged in browser",
@@ -171,7 +171,7 @@ def body():
         "a clear status when it returns 429.",
         "Add Mastodon public hashtag timelines as a social channel. Probe each configured instance at startup "
         "and drop instances that refuse unauthenticated reads.",
-        "Keep Facebook, Bluesky search, X, and Nitter out of the product. Show them in the status panel as "
+        "Keep Facebook, Bluesky search, X, and public X mirror out of the product. Show them in the status panel as "
         "excluded with the reason, so users see why they are missing.",
         "Give every channel the same result shape and a single status line, so the UI can show which source "
         "answered and which did not.",
@@ -182,7 +182,7 @@ def body():
     f += kit.bullets([
         "No live run of GDELT or Mastodon was made from the build sandbox, because outbound access is limited to "
         "GitHub, npm, and PyPI hosts.",
-        "The 200 result claim in the Avi report could not be checked here. It depends on Nitter mirrors, which "
+        "The 200 result claim in the Avi report could not be checked here. It depends on public X mirrors, which "
         "are excluded, so the claim is not used.",
         "Publisher RSS terms have not been reviewed for each feed.",
         "A 'better than both' result cannot be shown without live comparison, and this report does not claim one.",
@@ -199,7 +199,7 @@ def body():
         "Bluesky searchPosts authentication change. https://github.com/cyanheads/bluesky-mcp-server/issues/32 and "
         "https://dev.to/ethan_teague/how-to-scrape-bluesky-data-in-2026-posts-profiles-and-search-1a2k",
         "Mastodon timelines API, public and tag timelines. https://docs.joinmastodon.org/methods/timelines/",
-        "Avi reports, 20 and 21 December 2026, for the Nitter and OpenCLI details: the uploaded PDFs and the "
+        "Avi reports, 20 and 21 December 2026, for the public X mirror and OpenCLI details: the uploaded PDFs and the "
         "catch-up briefing.",
     ])
     return f

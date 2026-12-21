@@ -34,7 +34,7 @@ def _ctx(q="test", window="24h", depth=50, sink=None):
 
 def test_registry_seven_channels():
     names = channel_names()
-    assert set(names) == {"x", "reddit", "threads", "ddg_news", "bbc", "reuters", "aljazeera"}
+    assert set(names) == {"x", "reddit", "threads", "ddg_news", "bbc", "reuters", "aljazeera", "gdelt", "mastodon"}
 
 
 def test_registry_audit_clean():

@@ -90,9 +90,9 @@ def research_body():
     ])
 
     f.append(P("4. How this compares to the earlier X work", "h1"))
-    f.append(P("The uploaded Avi reports describe a route for X: unofficial Nitter mirrors gave 200 tweets for a query, and the "
+    f.append(P("The uploaded Avi reports describe a route for X: unofficial public X mirrors gave 200 tweets for a query, and the "
                "Startpage leg was stopped with a challenge response instead of being bypassed. That result is not a model for "
-               "Facebook. Nitter mirrors X content, and the same kind of mirror does not exist for Facebook without breaking "
+               "Facebook. public X mirrors X content, and the same kind of mirror does not exist for Facebook without breaking "
                "the terms rule. For Facebook, the only honest result is the official route, with a Page scope and an approval "
                "process. The reports do not show a Facebook result of any kind."))
 
