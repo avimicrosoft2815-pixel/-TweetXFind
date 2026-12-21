@@ -9,7 +9,7 @@ description = "Zero-API-key, zero-login open-web keyword search engine (keyword-
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "Proprietary" }
-authors = [{ name = "TweetXFind Maintainers" }]
+authors = [{ name = "ENGN-F1 Maintainers" }]
 dependencies = [
     "fastapi>=0.115",
     "uvicorn[standard]>=0.30",

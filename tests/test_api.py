@@ -22,9 +22,9 @@ def test_health_ok(client):
     body = resp.json()
     assert body["status"] in ("ok", "degraded")
     assert body["requires_key"] is None
-    assert body["product"] == "TweetXFind"
+    assert body["product"] == "ENGN-F1"
     names = [c["name"] for c in body["channels"]]
-    assert set(names) == {"x", "reddit", "threads", "ddg_news", "bbc", "reuters", "aljazeera"}
+    assert set(names) == {"x", "reddit", "threads", "ddg_news", "bbc", "reuters", "aljazeera", "gdelt", "mastodon"}
 
 
 def test_health_checks_present(client):
@@ -39,7 +39,7 @@ def test_health_checks_present(client):
 def test_channels_endpoint(client):
     body = client.get("/api/channels").json()
     assert body["audit"] == []
-    assert len(body["channels"]) == 7
+    assert len(body["channels"]) == 9
     assert "breakers" in body
 
 

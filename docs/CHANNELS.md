@@ -1,4 +1,4 @@
-# TweetXFind — Channel Contracts
+# ENGN-F1 — Channel Contracts
 
 Every channel ships with the same contract:
 
@@ -51,3 +51,20 @@ breakers. CAPTCHA → breaker → drop (never bypass).
 Batches of 5, 0.25s pause between batches, 20-minute SQLite TTL cache,
 no top-6 cap. Out-of-window tweets are dropped in Stage 2 (snowflake
 pre-filter) before any hydration call is made.
+
+## GDELT DOC 2.0 (`gdelt`)
+
+- Source: `https://api.gdeltproject.org/api/v2/doc/doc`, mode `ArtList`, JSON. No key, no login.
+- Coverage: news from many languages. The window is capped at three months by GDELT.
+- Limits: one request every 5 seconds (`GDELT_MIN_INTERVAL_S`). At most 250 records per call (`GDELT_MAX_RECORDS`).
+- Statuses: `rate_limited` (429), `refused` (401 or 403), `bad_response` (non-JSON body, which GDELT returns for a rejected query), `network`, `http_error`. Each one opens the breaker after repeated errors and never crashes the stream.
+- Dates: `seendate` is UTC (`YYYYMMDDTHHMMSSZ`), converted to IST before the window filter.
+
+## Mastodon public timelines (`mastodon`)
+
+- Source: `GET /api/v1/timelines/tag/{tag}` on each instance in `MASTODON_INSTANCES` (default `mastodon.social`).
+- Coverage: hashtag timelines only. Each query token becomes a tag, up to 3 tags (`MASTODON_MAX_TAGS`), with up to 40 statuses each (`MASTODON_LIMIT`).
+- Keyless only where the instance allows unauthenticated public timelines. An instance that refuses returns `refused` and is skipped. Nothing is retried around the refusal.
+- Content is HTML and is stripped to text before matching and display.
+
+Both channels are covered by `tests/test_keyless_feeds.py`, which uses fixtures and makes no network call. The live endpoints were not reachable from the build sandbox, so live behaviour is not verified here.

@@ -9,6 +9,7 @@ from .news import (
     DDGNewsChannel,
     ReutersChannel,
 )
+from .keyless_feeds import GdeltNewsChannel, MastodonPublicChannel
 from .openweb import RedditChannel, ThreadsChannel
 from .x_twitter import XChannel
 
@@ -39,6 +40,8 @@ def _build() -> None:
         BBCChannel,
         ReutersChannel,
         AlJazeeraChannel,
+        GdeltNewsChannel,
+        MastodonPublicChannel,
     ):
         _register(cls())
 

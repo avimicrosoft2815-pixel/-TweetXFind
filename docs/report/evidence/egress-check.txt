@@ -1,0 +1,15 @@
+Direct connection test from the build sandbox (curl, 10 second limit)
+Date: 2026-12-20 (sandbox clock, UTC)
+
+https://search.yahoo.com/search?p=test     -> no route (000)
+https://search.brave.com/search?q=test     -> no route (000)
+https://html.duckduckgo.com/html/?q=test   -> no route (000)
+https://www.bbc.com/news                   -> no route (000)
+https://www.reuters.com                    -> no route (000)
+https://www.aljazeera.com                  -> no route (000)
+https://x.com/robots.txt                   -> no route (000)
+https://api.github.com                     -> 200
+https://pypi.org/simple/requests/          -> 200
+
+Meaning: the build sandbox can reach package registries and the code host only.
+The live discovery channels could not be exercised from this environment.
